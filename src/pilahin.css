@@ -1,0 +1,2660 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body,
+#root,
+ion-app,
+.ion-page {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--pilahin-bg);
+  color: var(--pilahin-text);
+  font-weight: 700;
+}
+
+.pilahin-shell {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--pilahin-bg);
+}
+
+.pilahin-wrap {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+}
+
+.pilahin-header {
+  flex-shrink: 0;
+}
+
+.pilahin-scroll-area,
+.pilahin-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 14px 96px;
+}
+
+.pilahin-brand {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--pilahin-green);
+}
+
+.pilahin-card {
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pilahin-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--pilahin-text);
+}
+
+.pilahin-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--pilahin-mute);
+  line-height: 1.45;
+}
+
+.pilahin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pilahin-tabs.wrap {
+  flex-wrap: wrap;
+}
+
+.pilahin-tab-btn {
+  flex: 1 1 auto;
+  border: 2px solid var(--pilahin-line);
+  background: var(--pilahin-card);
+  color: var(--pilahin-text);
+  border-radius: 14px;
+  padding: 10px 8px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--pilahin-line);
+}
+
+.pilahin-tab-btn.active {
+  border-color: var(--pilahin-blue);
+  background: var(--pilahin-tint);
+  color: var(--pilahin-blue);
+  box-shadow: 0 3px 0 var(--pilahin-blue);
+}
+
+.pilahin-bell-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 2px solid var(--pilahin-line);
+  background: var(--pilahin-card);
+  color: var(--pilahin-text);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--pilahin-line);
+  flex: none;
+}
+
+.pilahin-bell-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pilahin-red);
+  border: 2px solid var(--pilahin-card);
+}
+
+.pilahin-field {
+  margin-bottom: 12px;
+}
+
+.pilahin-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pilahin-text);
+}
+
+.pilahin-input {
+  width: 100%;
+  border: 2px solid var(--pilahin-line);
+  background: #f8fafc;
+  color: var(--pilahin-text);
+  border-radius: 14px;
+  padding: 11px 13px;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+
+.pilahin-input:focus {
+  border-color: var(--pilahin-blue);
+}
+
+.pilahin-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 13px 16px;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--pilahin-green);
+  box-shadow: 0 4px 0 var(--pilahin-green-d);
+  cursor: pointer;
+  margin-bottom: 10px;
+  display: block;
+  text-align: center;
+}
+
+.pilahin-btn.sm {
+  padding: 9px 12px;
+  font-size: 12px;
+  border-radius: 12px;
+  margin-bottom: 0;
+}
+
+.pilahin-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--pilahin-green-d);
+}
+
+.pilahin-btn.blue {
+  background: var(--pilahin-blue);
+  box-shadow: 0 4px 0 var(--pilahin-blue-d);
+}
+
+.pilahin-btn.red {
+  background: var(--pilahin-red);
+  box-shadow: 0 4px 0 var(--pilahin-red-d);
+}
+
+.pilahin-btn.yellow {
+  background: var(--pilahin-yellow);
+  box-shadow: 0 4px 0 var(--pilahin-yellow-d);
+  color: #5a4500;
+}
+
+.pilahin-btn.ghost {
+  background: var(--pilahin-card);
+  color: var(--pilahin-blue);
+  border: 2px solid var(--pilahin-line);
+  box-shadow: 0 4px 0 var(--pilahin-line);
+}
+
+.pilahin-btn:disabled {
+  background: var(--pilahin-line);
+  box-shadow: none;
+  color: var(--pilahin-mute);
+  cursor: not-allowed;
+}
+
+.pilahin-row {
+  display: flex;
+  gap: 10px;
+}
+
+.pilahin-row .pilahin-btn {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.pilahin-alert {
+  border-radius: 14px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.pilahin-alert.error {
+  background: #ffdfe0;
+  color: var(--pilahin-red-d);
+  border: 2px solid var(--pilahin-red);
+}
+
+.pilahin-alert.success {
+  background: #d7ffb8;
+  color: var(--pilahin-green-d);
+  border: 2px solid var(--pilahin-green);
+}
+
+.pilahin-alert.info {
+  background: var(--pilahin-tint);
+  color: var(--pilahin-blue-d);
+  border: 2px solid var(--pilahin-blue);
+}
+
+.pilahin-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffffff;
+  background: var(--pilahin-blue);
+}
+
+.pilahin-badge.warga {
+  background: var(--pilahin-green);
+}
+
+.pilahin-badge.petugas {
+  background: var(--pilahin-yellow-d);
+}
+
+.pilahin-badge.admin {
+  background: var(--pilahin-red);
+}
+
+.pilahin-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 260px;
+  border-radius: 16px;
+  background: var(--pilahin-tint);
+  border: 2px dashed var(--pilahin-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.pilahin-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pilahin-bubble {
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 18px;
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+
+.pilahin-bar {
+  height: 14px;
+  border-radius: 99px;
+  background: var(--pilahin-line);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.pilahin-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--pilahin-green);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.pilahin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pilahin-th {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--pilahin-tint);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.pilahin-th img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pilahin-th b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 4px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pilahin-add-tile {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 2px dashed var(--pilahin-blue);
+  background: var(--pilahin-tint);
+  color: var(--pilahin-blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pilahin-add-tile span {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.pilahin-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.pilahin-tag.org {
+  background: var(--pilahin-green);
+}
+
+.pilahin-tag.non {
+  background: var(--pilahin-blue);
+}
+
+.pilahin-tag.res {
+  background: var(--pilahin-yellow-d);
+}
+
+.pilahin-big {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.pilahin-stat {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pilahin-stat > div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  border: 2px solid var(--pilahin-line);
+  border-radius: 12px;
+  padding: 9px 6px;
+  background: var(--pilahin-card);
+  font-size: 12px;
+}
+
+.pilahin-stat > div > b {
+  display: block;
+  font-size: 19px;
+}
+
+.pilahin-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--pilahin-line);
+}
+
+.pilahin-item:last-child {
+  border-bottom: 0;
+}
+
+.pilahin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 2px;
+}
+
+.pilahin-dot.g {
+  background: var(--pilahin-green);
+}
+
+.pilahin-dot.r {
+  background: var(--pilahin-red);
+}
+
+/* Live Maps Petugas dengan jalan berbelok & bangunan abu-abu */
+.pilahin-map-box {
+  position: relative;
+  width: 100%;
+  height: 224px;
+  border-radius: 14px;
+  border: 2px solid var(--pilahin-line);
+  background: var(--pilahin-tint);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.pilahin-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.pilahin-map-building {
+  fill: rgba(148, 163, 184, 0.42);
+  stroke: rgba(100, 116, 139, 0.55);
+  stroke-width: 0.7;
+}
+
+.pilahin-map-road-casing {
+  fill: none;
+  stroke: var(--pilahin-card);
+  stroke-width: 5.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pilahin-map-road-core {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.45);
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pilahin-map-route-casing {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pilahin-map-route-line {
+  fill: none;
+  stroke: var(--pilahin-green);
+  stroke-width: 2.2;
+  stroke-dasharray: 3.4 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pilahin-map-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--pilahin-text);
+  box-shadow: 0 2px 0 var(--pilahin-line);
+}
+
+.pilahin-map-legend {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.pilahin-petugas-marker {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pilahin-blue);
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 0 var(--pilahin-blue-d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.pilahin-avatar-wrap {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pilahin-avatar-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: #ffffff;
+  transition: transform 0.15s ease;
+}
+
+.pilahin-avatar-circle.approved {
+  background: var(--pilahin-green);
+  box-shadow: 0 3px 0 var(--pilahin-green-d);
+}
+
+.pilahin-avatar-circle.unapproved {
+  background: var(--pilahin-mute);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  opacity: 0.72;
+}
+
+.pilahin-avatar-wrap.selected .pilahin-avatar-circle {
+  transform: scale(1.06);
+}
+
+.pilahin-avatar-tag {
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 99px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--pilahin-text);
+  white-space: nowrap;
+}
+
+.pilahin-warga-detail {
+  border: 2px solid var(--pilahin-green);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--pilahin-card);
+  margin-bottom: 12px;
+}
+
+.pilahin-rv {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.pilahin-rv .pilahin-th {
+  width: 74px;
+  height: 74px;
+  flex: none;
+}
+
+.pilahin-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pilahin-opt {
+  border: 2px solid var(--pilahin-line);
+  background: var(--pilahin-card);
+  color: var(--pilahin-text);
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--pilahin-line);
+}
+
+.pilahin-opt.on.ok {
+  border-color: var(--pilahin-green);
+  background: #d7ffb8;
+  color: var(--pilahin-green-d);
+}
+
+.pilahin-opt.on.blur {
+  border-color: var(--pilahin-yellow);
+  background: #fff4cc;
+  color: #8a6a00;
+}
+
+.pilahin-opt.on.wrong {
+  border-color: var(--pilahin-red);
+  background: #ffdfe0;
+  color: var(--pilahin-red-d);
+}
+
+/* Accordion Warga, Warna Status, Modal Konfirmasi & Tombol Silang */
+.pilahin-warga-accordion {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: var(--pilahin-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pilahin-accordion-header-row {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.pilahin-accordion-header-row .pilahin-accordion-trigger,
+.pilahin-accordion-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: var(--pilahin-card);
+  color: var(--pilahin-text);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.pilahin-warga-accordion.is-open .pilahin-accordion-trigger {
+  background: var(--pilahin-card);
+  color: var(--pilahin-text);
+}
+
+.pilahin-accordion-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pilahin-accordion-title > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pilahin-warga-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pilahin-yellow);
+  flex: none;
+}
+
+.pilahin-accordion-chevron {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pilahin-mute);
+  flex: none;
+  margin-left: auto;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.pilahin-accordion-chevron svg {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  display: block;
+  stroke-width: 2.2;
+}
+
+.pilahin-accordion-chevron.open {
+  transform: rotate(180deg);
+  color: var(--pilahin-text);
+}
+
+.pilahin-warga-accordion.status-done .pilahin-accordion-chevron {
+  display: none;
+}
+
+.pilahin-accordion-close-btn {
+  width: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--pilahin-mute);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.pilahin-accordion-close-btn:hover {
+  color: var(--pilahin-text);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.pilahin-accordion-close-btn svg {
+  width: 19px !important;
+  height: 19px !important;
+  stroke-width: 1.9;
+}
+
+.pilahin-accordion-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  background: var(--pilahin-card);
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pilahin-accordion-collapse.open {
+  grid-template-rows: 1fr;
+}
+
+.pilahin-accordion-collapse-inner {
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  background: var(--pilahin-card);
+  transition: opacity 0.28s ease 0.05s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pilahin-accordion-collapse.open .pilahin-accordion-collapse-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pilahin-accordion-panel {
+  padding: 14px 16px 16px;
+  border-top: 2px solid var(--pilahin-line);
+  background: var(--pilahin-card);
+}
+
+.pilahin-warga-accordion.status-done {
+  border-color: var(--pilahin-green);
+  background: #d7ffb8;
+}
+
+.pilahin-warga-accordion.status-done .pilahin-accordion-trigger {
+  background: #d7ffb8;
+  color: var(--pilahin-green-d);
+}
+
+.pilahin-warga-accordion.status-done .pilahin-warga-dot {
+  background: var(--pilahin-green);
+}
+
+.pilahin-warga-accordion.status-pending {
+  border-color: var(--pilahin-yellow-d);
+  background: #fff4cc;
+}
+
+.pilahin-warga-accordion.status-pending .pilahin-accordion-trigger {
+  background: #fff4cc;
+  color: #7a5c00;
+}
+
+.pilahin-warga-accordion.status-pending .pilahin-warga-dot {
+  background: var(--pilahin-yellow);
+}
+
+.pilahin-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pilahin-confirm-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.pilahin-nav {
+  position: static;
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: var(--pilahin-card);
+  border-top: 2px solid var(--pilahin-line);
+  z-index: 20;
+}
+
+.pilahin-nav-inner {
+  display: flex;
+  width: 100%;
+  max-width: 460px;
+}
+
+.pilahin-nav button {
+  flex: 1;
+  border: 0;
+  background: none;
+  padding: 7px 4px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pilahin-mute);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.pilahin-nav button svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.9;
+  flex: none;
+}
+
+.pilahin-nav button.active {
+  color: var(--pilahin-blue);
+  background: var(--pilahin-tint);
+  border-radius: 14px;
+  font-weight: 900;
+}
+
+.pilahin-nav button.active svg {
+  stroke-width: 2.4;
+}
+
+/* =========================================================
+  Animasi Intro Splash: Dus Kardus 3D (CSS 3D transform)
+  ========================================================= */
+.pilahin-intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--pilahin-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pilahin-intro-skip {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  border: 2px solid var(--pilahin-line);
+  background: var(--pilahin-card);
+  color: var(--pilahin-mute);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--pilahin-line);
+}
+
+.pilahin-intro-mover {
+  animation: pilahinIntroExit 0.6s cubic-bezier(0.55, 0, 0.9, 0.4) 3.6s forwards;
+}
+
+.pilahin-intro-stage {
+  position: relative;
+  width: 340px;
+  height: 420px;
+  perspective: 900px;
+  perspective-origin: 50% 40%;
+}
+
+@media (max-width: 360px), (max-height: 600px) {
+  .pilahin-intro-stage {
+    transform: scale(0.82);
+  }
+}
+
+.pilahin-intro-shadow {
+  position: absolute;
+  left: 50%;
+  top: calc(46% + 108px);
+  width: 270px;
+  height: 56px;
+  margin-left: -135px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+  animation: pilahinIntroShadowIn 0.5s ease 0.6s both;
+}
+
+.pilahin-intro-scene {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  --bw: 200px;
+  --bd: 120px;
+  --bh: 108px;
+  --fh: calc(var(--bd) / 2);
+}
+
+.pilahin-intro-word-layer {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0;
+  height: 0;
+}
+
+.pilahin-intro-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  transform: translate(-50%, -50%);
+}
+
+.pilahin-intro-letter {
+  display: block;
+  opacity: 0;
+  animation: pilahinIntroLetterMove 1.05s linear calc(var(--i) * 0.03s) forwards;
+}
+
+.pilahin-intro-glyph {
+  display: block;
+  padding: 0 1px;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--pilahin-green);
+  text-shadow: 0 3px 0 var(--pilahin-green-d);
+  animation: pilahinIntroGlyphDrop 0.42s cubic-bezier(0.55, 0.05, 0.9, 0.45) var(--drop-delay, 1.2s) forwards;
+}
+
+.pilahin-intro-rig {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-18deg) rotateY(-32deg);
+}
+
+.pilahin-intro-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  animation:
+    pilahinIntroBoxIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.5s both,
+    pilahinIntroBoxTap 0.1s ease-in-out 1.65s 7 forwards,
+    pilahinIntroBoxHop 0.42s ease-in-out 3.16s forwards;
+}
+
+.pilahin-intro-face {
+  position: absolute;
+  border: 2px solid #6b4118;
+  animation: pilahinIntroFaceIn 0.4s ease 0.5s both;
+}
+
+.pilahin-intro-front {
+  left: calc(var(--bw) / -2);
+  top: 0;
+  width: var(--bw);
+  height: var(--bh);
+  transform: translateZ(calc(var(--bd) / 2));
+  background:
+    repeating-linear-gradient(90deg, rgba(110, 64, 20, 0.07) 0 3px, transparent 3px 7px),
+    linear-gradient(180deg, #dcaa6c 0%, #c78d4d 100%);
+}
+
+.pilahin-intro-right {
+  left: calc(var(--bd) / -2);
+  top: 0;
+  width: var(--bd);
+  height: var(--bh);
+  transform: translateX(calc(var(--bw) / 2)) rotateY(90deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(90, 50, 14, 0.08) 0 3px, transparent 3px 7px),
+    linear-gradient(180deg, #bf8545 0%, #a86f33 100%);
+}
+
+.pilahin-intro-left {
+  left: calc(var(--bd) / -2);
+  top: 0;
+  width: var(--bd);
+  height: var(--bh);
+  transform: translateX(calc(var(--bw) / -2)) rotateY(-90deg);
+  background: linear-gradient(180deg, #8a5a2b 0%, #5d3a18 100%);
+}
+
+.pilahin-intro-back {
+  left: calc(var(--bw) / -2);
+  top: 0;
+  width: var(--bw);
+  height: var(--bh);
+  transform: translateZ(calc(var(--bd) / -2)) rotateY(180deg);
+  background: linear-gradient(180deg, #76491f 0%, #4a2d11 100%);
+}
+
+.pilahin-intro-bottom {
+  left: calc(var(--bw) / -2);
+  top: calc(var(--bd) / -2);
+  width: var(--bw);
+  height: var(--bd);
+  transform: translateY(var(--bh)) rotateX(90deg);
+  background: #3a230d;
+}
+
+.pilahin-intro-flap {
+  background: linear-gradient(180deg, #e3b97e 0%, #d3a063 100%);
+  border-color: #7a4a1a;
+  transform-origin: 50% 100%;
+}
+
+.pilahin-intro-flap-front,
+.pilahin-intro-flap-back {
+  left: calc(var(--bw) / -2);
+  top: calc(var(--fh) * -1);
+  width: var(--bw);
+  height: var(--fh);
+}
+
+.pilahin-intro-flap-left,
+.pilahin-intro-flap-right {
+  left: calc(var(--bd) / -2);
+  top: calc(var(--fh) * -1);
+  width: var(--bd);
+  height: var(--fh);
+}
+
+.pilahin-intro-flap-left {
+  animation:
+    pilahinIntroFaceIn 0.4s ease 0.5s both,
+    pilahinIntroFoldLeft 0.32s ease-in-out 2.1s both;
+}
+
+.pilahin-intro-flap-right {
+  animation:
+    pilahinIntroFaceIn 0.4s ease 0.5s both,
+    pilahinIntroFoldRight 0.32s ease-in-out 2.16s both;
+}
+
+.pilahin-intro-flap-back {
+  animation:
+    pilahinIntroFaceIn 0.4s ease 0.5s both,
+    pilahinIntroFoldBack 0.4s ease-in-out 2.34s both;
+}
+
+.pilahin-intro-flap-front {
+  animation:
+    pilahinIntroFaceIn 0.4s ease 0.5s both,
+    pilahinIntroFoldFront 0.4s ease-in-out 2.44s both;
+}
+
+.pilahin-intro-tape-top {
+  position: absolute;
+  left: calc(var(--bw) / -2);
+  top: -14px;
+  width: var(--bw);
+  height: 28px;
+  background: linear-gradient(180deg, rgba(240, 216, 168, 0.97) 0%, rgba(226, 196, 140, 0.97) 100%);
+  border-top: 1px solid rgba(120, 80, 30, 0.3);
+  border-bottom: 1px solid rgba(120, 80, 30, 0.3);
+  transform-origin: 0 50%;
+  animation: pilahinIntroTapeWipe 0.2s ease-out 2.84s both;
+}
+
+.pilahin-intro-tape-side {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 28px;
+  height: 40px;
+  margin-left: -14px;
+  background: linear-gradient(90deg, rgba(240, 216, 168, 0.97) 0%, rgba(226, 196, 140, 0.97) 100%);
+  border-left: 1px solid rgba(120, 80, 30, 0.3);
+  border-right: 1px solid rgba(120, 80, 30, 0.3);
+  transform-origin: 50% 0;
+  animation: pilahinIntroTapeDown 0.1s ease-out 3.04s both;
+}
+
+@keyframes pilahinIntroLetterMove {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 420px, 0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  57% {
+    opacity: 1;
+    transform: translate3d(0, -95px, 0);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--sx), -95px, 0);
+  }
+}
+
+@keyframes pilahinIntroGlyphDrop {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    filter: brightness(1);
+  }
+  100% {
+    transform: translate(calc(var(--sx) * -0.45), 178px) rotate(var(--rot));
+    filter: brightness(0.55);
+  }
+}
+
+@keyframes pilahinIntroFaceIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pilahinIntroShadowIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pilahinIntroBoxIn {
+  from {
+    transform: translateY(80px) scale(0.82);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pilahinIntroBoxTap {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  45% {
+    transform: translateY(2.5px) scale(1.012, 0.988);
+  }
+}
+
+@keyframes pilahinIntroBoxHop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(5px) scale(1.04, 0.95);
+  }
+  60% {
+    transform: translateY(-18px) scale(0.98, 1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pilahinIntroFoldFront {
+  from {
+    transform: translateZ(calc(var(--bd) / 2)) rotateX(-80deg);
+  }
+  to {
+    transform: translateZ(calc(var(--bd) / 2)) rotateX(90deg);
+  }
+}
+
+@keyframes pilahinIntroFoldBack {
+  from {
+    transform: translateZ(calc(var(--bd) / -2)) rotateY(180deg) rotateX(-80deg);
+  }
+  to {
+    transform: translateZ(calc(var(--bd) / -2)) rotateY(180deg) rotateX(90deg);
+  }
+}
+
+@keyframes pilahinIntroFoldRight {
+  from {
+    transform: translateY(2px) translateX(calc(var(--bw) / 2)) rotateY(90deg) rotateX(-80deg);
+  }
+  to {
+    transform: translateY(2px) translateX(calc(var(--bw) / 2)) rotateY(90deg) rotateX(90deg);
+  }
+}
+
+@keyframes pilahinIntroFoldLeft {
+  from {
+    transform: translateY(2px) translateX(calc(var(--bw) / -2)) rotateY(-90deg) rotateX(-80deg);
+  }
+  to {
+    transform: translateY(2px) translateX(calc(var(--bw) / -2)) rotateY(-90deg) rotateX(90deg);
+  }
+}
+
+@keyframes pilahinIntroTapeWipe {
+  from {
+    transform: translateY(-1.5px) rotateX(90deg) scaleX(0);
+  }
+  to {
+    transform: translateY(-1.5px) rotateX(90deg) scaleX(1);
+  }
+}
+
+@keyframes pilahinIntroTapeDown {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pilahinIntroExit {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+/* =========================================================
+  Halaman Login Simpel Gaya Instagram & Halaman Daftar Terpisah
+  ========================================================= */
+.pilahin-auth-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 24px;
+  padding-bottom: 28px;
+}
+
+.pilahin-ig-card {
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 16px;
+  padding: 24px 20px 20px;
+}
+
+.pilahin-ig-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pilahin-ig-back-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid var(--pilahin-line);
+  background: var(--pilahin-bg);
+  color: var(--pilahin-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pilahin-ig-back-icon-btn:hover {
+  border-color: var(--pilahin-blue);
+  color: var(--pilahin-blue);
+}
+
+.pilahin-ig-back-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.pilahin-ig-brand-box {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.pilahin-ig-logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  color: var(--pilahin-green);
+  line-height: 1.2;
+}
+
+.pilahin-ig-caption {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pilahin-mute);
+}
+
+.pilahin-ig-input {
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 13px;
+}
+
+.pilahin-ig-submit {
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.pilahin-ig-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 4px;
+  color: var(--pilahin-mute);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.pilahin-ig-divider::before,
+.pilahin-ig-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--pilahin-line);
+}
+
+.pilahin-ig-footer-card {
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pilahin-mute);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pilahin-ig-link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--pilahin-blue);
+  font-size: 13px;
+  font-weight: 900;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pilahin-ig-link-btn:hover {
+  text-decoration: underline;
+}
+
+.pilahin-ig-grid-2 {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .pilahin-auth-shell {
+    padding-top: 12px;
+    padding-bottom: 16px;
+    gap: 8px;
+  }
+
+  .pilahin-ig-card {
+    padding: 16px 14px 14px;
+    border-radius: 14px;
+  }
+
+  .pilahin-ig-brand-box {
+    margin-bottom: 12px;
+  }
+
+  .pilahin-ig-logo {
+    font-size: 25px;
+  }
+
+  .pilahin-ig-caption {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+
+  .pilahin-auth-shell .pilahin-tabs {
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+
+  .pilahin-auth-shell .pilahin-tab-btn {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+
+  .pilahin-auth-shell .pilahin-field {
+    margin-bottom: 8px;
+  }
+
+  .pilahin-ig-input {
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+
+  .pilahin-ig-submit {
+    padding: 9px 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .pilahin-body {
+    padding: 12px 14px 96px;
+  }
+
+  .pilahin-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .pilahin-title {
+    font-size: 19px;
+  }
+
+  .pilahin-map-box {
+    height: 204px;
+  }
+}
+
+.pilahin-status-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 0;
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  white-space: nowrap;
+  flex: none;
+}
+
+.pilahin-status-pill.waiting {
+  color: #7a5c00;
+  background: transparent;
+  border: 0;
+}
+
+.pilahin-status-pill.updated {
+  color: var(--pilahin-blue-d);
+  background: transparent;
+  border: 0;
+}
+
+.pilahin-item-update-notice {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--pilahin-tint);
+  color: var(--pilahin-blue-d);
+  border: 1px solid var(--pilahin-blue);
+}
+
+/* Beranda foto (Warga): label placeholder pengganti ikon kamera */
+.pilahin-photo-home-label {
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--pilahin-blue);
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 16px;
+}
+
+/* Perpustakaan sampah (Warga): grid 3 kolom, hanya ikon */
+.pilahin-lib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 10px;
+}
+
+.pilahin-lib-tile {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.pilahin-lib-tile:hover {
+  border-color: var(--pilahin-blue);
+}
+
+.pilahin-lib-tile:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.pilahin-lib-tile-emoji {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.pilahin-lib-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.pilahin-lib-detail {
+  width: 100%;
+  max-width: 340px;
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 20px;
+  padding: 22px 18px 18px;
+  text-align: center;
+  animation: pilahin-lib-pop 0.16s ease-out;
+}
+
+.pilahin-lib-detail-emoji {
+  display: block;
+  font-size: 64px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.pilahin-lib-detail-name {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--pilahin-text);
+}
+
+@keyframes pilahin-lib-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Lebar area scroll tetap sama walau scrollbar muncul/hilang */
+.pilahin-scroll-area {
+  scrollbar-gutter: stable;
+}
+
+/* Perpustakaan sampah: ikon pencarian & tombol kembali (gaya ikon navbar) */
+.pilahin-lib-icon-btn {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid var(--pilahin-line);
+  border-radius: 14px;
+  background: var(--pilahin-card);
+  color: var(--pilahin-mute);
+  cursor: pointer;
+  transition: transform 0.12s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.pilahin-lib-icon-btn svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.9;
+  flex: none;
+}
+
+.pilahin-lib-icon-btn:hover {
+  color: var(--pilahin-blue);
+  background: var(--pilahin-tint);
+}
+
+.pilahin-lib-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.pilahin-lib-search {
+  position: relative;
+}
+
+.pilahin-lib-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.9;
+  color: var(--pilahin-mute);
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+.pilahin-lib-search .pilahin-input {
+  padding-left: 44px;
+}
+
+.pilahin-lib-search:focus-within .pilahin-lib-search-icon {
+  color: var(--pilahin-blue);
+  stroke-width: 2.4;
+}
+
+/* =========================================================
+  Tab Profil (Warga)
+  ========================================================= */
+.pilahin-profile-card {
+  border-bottom-width: 4px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.pilahin-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--pilahin-green, #58cc02) 0%, var(--pilahin-green-d, #46a302) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.pilahin-profile-hero::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  top: -40px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.pilahin-profile-avatar {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--pilahin-green-d, #46a302);
+  background: #ffffff;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 1;
+}
+
+.pilahin-profile-hero-text {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.pilahin-profile-name {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.pilahin-profile-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pilahin-profile-pill {
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--pilahin-green-d, #46a302);
+  background: #ffffff;
+}
+
+.pilahin-profile-pill.status {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.pilahin-profile-info {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 16px 8px;
+  background: var(--pilahin-card, #ffffff);
+}
+
+.pilahin-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1.5px dashed var(--pilahin-line, #e2e8f0);
+}
+
+.pilahin-profile-row:last-child {
+  border-bottom: 0;
+}
+
+.pilahin-profile-row-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pilahin-blue, #1cb0f6);
+  background: var(--pilahin-tint, #eaf7ff);
+}
+
+.pilahin-profile-row-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.pilahin-profile-row-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pilahin-profile-row-body small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--pilahin-mute, #64748b);
+}
+
+.pilahin-profile-row-body b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--pilahin-text, #0f172a);
+  overflow-wrap: anywhere;
+}
+
+/* Kartu aksi (Edit Profil, Ganti Alamat) */
+.pilahin-profile-acc {
+  border-bottom-width: 4px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pilahin-profile-acc:hover {
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+}
+
+.pilahin-profile-acc-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--pilahin-card, #ffffff);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.pilahin-profile-acc-btn:active {
+  background: var(--pilahin-tint, #f1f5f9);
+}
+
+.pilahin-profile-acc-btn > span:first-child > svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 14px;
+  stroke: currentColor;
+}
+
+.pilahin-profile-acc.green .pilahin-profile-acc-btn > span:first-child > svg {
+  color: var(--pilahin-green-d, #46a302);
+  background: #e9f9d6;
+}
+
+.pilahin-profile-acc.blue .pilahin-profile-acc-btn > span:first-child > svg {
+  color: var(--pilahin-blue, #1cb0f6);
+  background: var(--pilahin-tint, #eaf7ff);
+}
+
+.pilahin-profile-acc-btn b {
+  font-size: 14.5px !important;
+}
+
+.pilahin-profile-acc-btn > svg {
+  padding: 5px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: #f1f5f9;
+}
+
+/* =========================================================
+  Live Maps Petugas ala Google Maps
+  ========================================================= */
+.pilahin-map-box {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: 2px solid var(--pilahin-line, #e2e8f0);
+}
+
+.pilahin-map-label {
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px 8px 10px;
+  border: 0;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #3c4043;
+  font-size: 11.5px;
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 2px 8px rgba(60, 64, 67, 0.15);
+}
+
+.pilahin-map-label svg {
+  color: #ea4335;
+}
+
+.pilahin-map-label-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pilahin-map-eta {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 14px;
+  background: #1a73e8;
+  color: #ffffff;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgba(26, 115, 232, 0.4);
+}
+
+.pilahin-map-eta b {
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+.pilahin-map-eta span {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+.pilahin-map-box .pilahin-map-legend {
+  left: 10px;
+  bottom: 10px;
+  gap: 10px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #3c4043;
+  font-size: 10.5px;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
+}
+
+.pilahin-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pilahin-map-legend .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(60, 64, 67, 0.25);
+}
+
+.pilahin-map-legend .dot.green {
+  background: var(--pilahin-green, #58cc02);
+}
+
+.pilahin-map-legend .dot.blue {
+  background: #1a73e8;
+}
+
+/* Marker petugas & warga sedikit lebih ringkas supaya peta tidak sesak */
+.pilahin-map-box .pilahin-avatar-circle {
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+}
+
+.pilahin-map-box .pilahin-petugas-marker {
+  width: 40px;
+  height: 40px;
+}
+
+/* =========================================================
+  Peta nyata (Leaflet) – Petugas & pemilih lokasi Warga
+  ========================================================= */
+@keyframes pilahinSlideUpIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pilahin-radar {
+  0% { transform: translate(-50%, -50%) scale(0.55); opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+}
+
+.pilahin-livemap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e9eef4;
+}
+
+.pilahin-livemap .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+  background: #e9eef4;
+}
+
+.pilahin-livemap .leaflet-control-attribution {
+  font-size: 9px;
+}
+
+.pilahin-livemap .leaflet-top.leaflet-right {
+  top: 58px;
+}
+
+.pilahin-livemap-rot {
+  position: absolute;
+  will-change: transform;
+}
+
+.pilahin-livemap-attr {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  z-index: 1100;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 9px;
+  color: #5f6368;
+  pointer-events: none;
+}
+
+/* Marker leaflet bawaan dikosongkan, tampilan memakai kelas Pilah.in */
+.pilahin-stop-icon {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.pilahin-stop-icon .pilahin-avatar-circle {
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+}
+
+.pilahin-avatar-circle.selected {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.28), 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Saat peta diputar, label inisial warga diputar balik supaya tetap tegak */
+.pilahin-livemap-rot .pilahin-stop-inner {
+  transform: rotate(calc(var(--map-heading, 0) * 1deg));
+}
+
+.pilahin-petugas-pin {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a73e8;
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(26, 115, 232, 0.45);
+}
+
+.pilahin-home-pin {
+  width: 40px;
+  height: 40px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pilahin-green, #58cc02);
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pilahin-home-pin svg {
+  transform: rotate(45deg);
+}
+
+/* Penanda posisi petugas saat navigasi (diam di layar, peta yang bergerak) */
+.pilahin-nav-marker {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 0;
+  height: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.pilahin-nav-radar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px solid #1a73e8;
+  background: rgba(26, 115, 232, 0.12);
+  animation: pilahin-radar 1.8s ease-out infinite;
+}
+
+.pilahin-nav-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(26, 115, 232, 0.45);
+  transform: translate(-50%, -50%);
+}
+
+.pilahin-nav-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a73e8;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(26, 115, 232, 0.42);
+}
+
+.pilahin-nav-marker.arrived .pilahin-nav-radar {
+  border-color: #22a02b;
+  background: rgba(34, 160, 43, 0.14);
+}
+
+.pilahin-nav-marker.arrived .pilahin-nav-ring {
+  border-color: rgba(34, 160, 43, 0.55);
+}
+
+.pilahin-nav-marker.arrived .pilahin-nav-dot {
+  background: #22a02b;
+  box-shadow: 0 6px 16px rgba(34, 160, 43, 0.42);
+}
+
+/* Tombol mode & status di layar navigasi */
+.pilahin-nav-mode-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #3c4043;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 2px 8px rgba(60, 64, 67, 0.15);
+}
+
+.pilahin-nav-mode-btn .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pilahin-nav-mode-btn .dot.gps { background: #22a02b; }
+.pilahin-nav-mode-btn .dot.sim { background: #f59e0b; }
+
+.pilahin-nav-toast {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: 20;
+  transform: translateX(-50%);
+  max-width: calc(100% - 150px);
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Pemilih titik rumah (Warga) */
+.pilahin-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pilahin-picker-map {
+  position: relative;
+  height: 230px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--pilahin-line, #e2e8f0);
+  isolation: isolate;
+}
+
+.pilahin-picker-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+.pilahin-picker-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--pilahin-mute, #64748b);
+  line-height: 1.4;
+}
+
+.pilahin-picker-coord {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pilahin-text, #0f172a);
+}
+
+.pilahin-picker-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pilahin-blue, #1cb0f6);
+}
+
+.pilahin-nav-mode-btn.status {
+  cursor: default;
+  pointer-events: none;
+}
+
+.pilahin-nav-mode-btn .dot.wait {
+  background: #f59e0b;
+}
+
+/* =========================================================
+  Admin: kartu verifikasi petugas
+  ========================================================= */
+.pilahin-officer-card {
+  border-bottom-width: 4px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.pilahin-officer-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pilahin-officer-avatar {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--pilahin-blue, #1cb0f6);
+  background: var(--pilahin-tint, #eaf7ff);
+}
+
+.pilahin-officer-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.pilahin-officer-title b {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--pilahin-text, #0f172a);
+  overflow-wrap: anywhere;
+}
+
+.pilahin-officer-status {
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #8a6100;
+  background: #fff1c2;
+}
+
+.pilahin-officer-status.approved {
+  color: #2e7d00;
+  background: #e2f7c8;
+}
+
+.pilahin-officer-status.rejected {
+  color: #c62828;
+  background: #ffe0e0;
+}
+
+.pilahin-officer-del {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid var(--pilahin-line, #e2e8f0);
+  border-radius: 12px;
+  background: var(--pilahin-card, #ffffff);
+  color: var(--pilahin-mute, #64748b);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.pilahin-officer-del svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pilahin-officer-del:hover {
+  color: #e53935;
+  background: #fff1f1;
+  border-color: #ffc9c9;
+}
+
+.pilahin-officer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.pilahin-officer-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pilahin-officer-meta small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--pilahin-mute, #64748b);
+}
+
+.pilahin-officer-meta b {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pilahin-text, #0f172a);
+  overflow-wrap: anywhere;
+}
+
+.pilahin-officer-restore {
+  display: block;
+  margin: 4px auto 0;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--pilahin-blue, #1cb0f6);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* =========================================================
+  Daftar: pilihan peran (Warga / Petugas)
+  ========================================================= */
+.pilahin-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.pilahin-role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 10px 14px;
+  border: 2px solid var(--pilahin-line, #e2e8f0);
+  border-bottom-width: 4px;
+  border-radius: 18px;
+  background: var(--pilahin-card, #ffffff);
+  color: var(--pilahin-text, #0f172a);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.pilahin-role-card:hover {
+  border-color: var(--pilahin-blue, #1cb0f6);
+}
+
+.pilahin-role-card:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.pilahin-role-art {
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: #1f2937;
+  background: linear-gradient(135deg, #e9f9d4 0%, #c9f2dc 100%);
+  transition: color 0.15s ease;
+}
+
+.pilahin-role-card:hover .pilahin-role-art {
+  color: var(--pilahin-green-d, #46a302);
+}
+
+.pilahin-role-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.pilahin-role-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--pilahin-mute, #64748b);
+}
+
+.pilahin-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--pilahin-green-d, #46a302);
+  background: #e9f9d4;
+}
+
+
+
+/* =========================================================
+
+  Animasi perpindahan halaman
+
+  ========================================================= */
+
+@keyframes pilahin-page-in-forward {
+
+  from { opacity: 0; transform: translateX(28px); }
+
+  to { opacity: 1; transform: none; }
+
+}
+
+
+
+@keyframes pilahin-page-in-back {
+
+  from { opacity: 0; transform: translateX(-28px); }
+
+  to { opacity: 1; transform: none; }
+
+}
+
+
+
+@keyframes pilahin-auth-in {
+
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+
+  to { opacity: 1; transform: none; }
+
+}
+
+
+
+/* Konten tab / langkah: geser masuk dari kanan (maju) atau kiri (mundur) */
+
+.pilahin-page {
+
+  animation: pilahin-page-in-forward 0.3s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+
+}
+
+
+
+.pilahin-page.back {
+
+  animation-name: pilahin-page-in-back;
+
+}
+
+
+
+/* Halaman masuk & daftar: kartu muncul dari bawah */
+
+.pilahin-ig-card {
+
+  animation: pilahin-auth-in 0.38s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+
+}
+
+
+
+.pilahin-ig-footer-card {
+
+  animation: pilahin-auth-in 0.38s cubic-bezier(0.22, 0.8, 0.3, 1) 0.06s both;
+
+}
+
+
+
+/* Cegah scrollbar horizontal sesaat saat konten bergeser masuk */
+
+.pilahin-scroll-area {
+
+  overflow-x: hidden;
+
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pilahin-page,
+
+  .pilahin-page.back,
+
+  .pilahin-ig-card,
+
+  .pilahin-ig-footer-card {
+
+    animation: none;
+
+  }
+
+}

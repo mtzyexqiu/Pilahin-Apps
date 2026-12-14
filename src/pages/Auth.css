@@ -1,0 +1,431 @@
+/* =========================================================
+   Halaman Masuk & Daftar (src/pages/auth.css)
+   Memakai variabel warna dari variables.css, jadi otomatis
+   mengikuti tema terang/gelap.
+   ========================================================= */
+.pilahin-auth {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.pilahin-auth-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+}
+
+/* ---------- Latar: daun melayang ---------- */
+.pilahin-auth-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pilahin-auth-leaf {
+  position: absolute;
+  left: var(--l);
+  bottom: -60px;
+  font-size: var(--s);
+  opacity: 0;
+  animation: pilahinAuthFloat var(--d) linear var(--dl) infinite;
+}
+
+/* ---------- Brand ---------- */
+.pilahin-auth-brand {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.pilahin-auth-logo {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  box-shadow: 0 5px 0 var(--pilahin-line);
+  animation: pilahinAuthPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pilahin-auth-sprout {
+  display: inline-block;
+  transform-origin: 50% 90%;
+  animation: pilahinAuthSway 3.2s ease-in-out 0.8s infinite;
+}
+
+.pilahin-auth-wordmark {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--pilahin-green);
+  animation: pilahinAuthRise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.12s both;
+}
+
+.pilahin-auth-tagline {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--pilahin-mute);
+  animation: pilahinAuthRise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.2s both;
+}
+
+/* ---------- Kartu & pindah tampilan ---------- */
+.pilahin-auth-view {
+  animation: pilahinAuthRise 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.pilahin-auth-card {
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 20px;
+  padding: 18px 16px 16px;
+  animation: pilahinAuthRise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.25s both;
+}
+
+.pilahin-auth-switch {
+  margin-top: 12px;
+  padding: 14px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--pilahin-mute);
+  background: var(--pilahin-card);
+  border: 2px solid var(--pilahin-line);
+  border-radius: 18px;
+  animation: pilahinAuthRise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) 0.35s both;
+}
+
+.pilahin-auth-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--pilahin-blue);
+  cursor: pointer;
+}
+
+.pilahin-auth-link:hover {
+  text-decoration: underline;
+}
+
+.pilahin-auth-alert {
+  animation: pilahinAuthPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pilahin-auth-alert.error {
+  animation: pilahinAuthShake 0.4s ease both;
+}
+
+/* ---------- Kolom input dengan label melayang ---------- */
+.pilahin-auth-field {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.pilahin-auth-input {
+  width: 100%;
+  height: 56px;
+  padding: 22px 16px 6px;
+  border: 2px solid var(--pilahin-line);
+  border-radius: 14px;
+  background: var(--pilahin-bg);
+  color: var(--pilahin-text);
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pilahin-auth-input.has-action {
+  padding-right: 52px;
+}
+
+.pilahin-auth-input:focus {
+  border-color: var(--pilahin-green);
+  box-shadow: 0 0 0 4px rgba(88, 204, 2, 0.2);
+}
+
+.pilahin-auth-label {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pilahin-mute);
+  pointer-events: none;
+  transition: top 0.15s ease, transform 0.15s ease, font-size 0.15s ease, color 0.15s ease;
+}
+
+.pilahin-auth-input:focus + .pilahin-auth-label,
+.pilahin-auth-input:not(:placeholder-shown) + .pilahin-auth-label {
+  top: 10px;
+  transform: none;
+  font-size: 11px;
+}
+
+.pilahin-auth-input:focus + .pilahin-auth-label {
+  color: var(--pilahin-green);
+}
+
+.pilahin-auth-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--pilahin-mute);
+  cursor: pointer;
+}
+
+.pilahin-auth-eye:hover {
+  color: var(--pilahin-text);
+}
+
+/* ---------- Tombol ---------- */
+.pilahin-auth-btn {
+  width: 100%;
+  height: 50px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #ffffff;
+  background: var(--pilahin-green);
+  box-shadow: 0 4px 0 var(--pilahin-green-d);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+
+.pilahin-auth-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.pilahin-auth-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--pilahin-green-d);
+}
+
+.pilahin-auth-btn:disabled {
+  opacity: 0.85;
+  cursor: wait;
+}
+
+.pilahin-auth-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  animation: pilahinAuthSpin 0.7s linear infinite;
+}
+
+/* ---------- Halaman Daftar ---------- */
+.pilahin-auth-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pilahin-auth-head h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--pilahin-text);
+}
+
+.pilahin-auth-head p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--pilahin-mute);
+}
+
+.pilahin-auth-back {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 3px;
+  border: 2px solid var(--pilahin-line);
+  border-radius: 14px;
+  background: var(--pilahin-card);
+  color: var(--pilahin-text);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--pilahin-line);
+}
+
+.pilahin-auth-back:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--pilahin-line);
+}
+
+.pilahin-auth-roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pilahin-auth-role {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  text-align: left;
+  border: 2px solid var(--pilahin-line);
+  border-radius: 16px;
+  background: var(--pilahin-card);
+  color: var(--pilahin-text);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--pilahin-line);
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pilahin-auth-role .ico {
+  margin-bottom: 4px;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.pilahin-auth-role b {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.pilahin-auth-role small {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--pilahin-mute);
+}
+
+.pilahin-auth-role.active {
+  border-color: var(--pilahin-green);
+  background: var(--pilahin-tint);
+  box-shadow: 0 3px 0 var(--pilahin-green-d);
+  transform: translateY(-2px);
+}
+
+.pilahin-auth-extra {
+  animation: pilahinAuthRise 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes pilahinAuthFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.22;
+  }
+  85% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-16px, -115vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes pilahinAuthPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pilahinAuthRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pilahinAuthSway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes pilahinAuthShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes pilahinAuthSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilahin-auth *,
+  .pilahin-auth *::before,
+  .pilahin-auth *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pilahin-auth-leaf {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+:root {
+  --pilahin-bg: #f4f6f8;
+  --pilahin-card: #ffffff;
+  --pilahin-line: #e2e8f0;
+  --pilahin-text: #1e293b;
+  --pilahin-mute: #64748b;
+  --pilahin-tint: #eef2f6;
+
+  --pilahin-green: #58cc02;
+  --pilahin-green-d: #46a302;
+  --pilahin-blue: #1cb0f6;
+  --pilahin-blue-d: #148ec9;
+  --pilahin-red: #ff4b4b;
+  --pilahin-red-d: #d43535;
+  --pilahin-yellow: #ffc800;
+  --pilahin-yellow-d: #d9a400;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pilahin-bg: #f4f6f8;
+    --pilahin-card: #ffffff;
+    --pilahin-line: #e2e8f0;
+    --pilahin-text: #1e293b;
+    --pilahin-mute: #64748b;
+    --pilahin-tint: #eef2f6;
+  }
+}
