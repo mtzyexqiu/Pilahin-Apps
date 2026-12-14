@@ -1,8 +1,10 @@
-# Pilahin-App (Front-End)
+# Pilahin-Apps (Front-End)
 
-## To-Do List Setelah `git clone`
+Aplikasi front-end berbasis Ionic Framework + React (TypeScript) untuk aplikasi **Pilahin**.
 
-1. **Clone repository:**
-   ```bash
-   git clone [https://github.com/mtzyexqiu/Pilahin-Apps.git](https://github.com/mtzyexqiu/Pilahin-Apps.git)
-   cd Pilahin-Apps
+## To-Do List Setup
+- **Pastikan Back-End Aktif:** Modul Apache & MySQL di XAMPP sudah menyala dan database `pilahin` sudah terpasang.
+- **Clone Repository:** Buka terminal di folder tujuan lalu jalankan `git clone https://github.com/mtzyexqiu/Pilahin-Apps.git`
+- **Masuk Folder & Install:** Masuk ke direktori dengan `cd Pilahin-Apps` lalu unduh dependency dengan `npm install`
+- **Konfigurasi URL API:** Buka `src/services/authService.ts` dan pastikan `API_BASE_URL` mengarah ke `http://localhost/pilahin-api` (atau sesuaikan dengan port Apache).
+- **Jalankan Aplikasi:** Ketik `ionic serve` (atau `npm run dev`) di terminal untuk membuka aplikasi di browser.
